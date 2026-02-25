@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  backend:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    environment:
+      - WHISPER_MODEL=medium  # Use larger model with GPU
